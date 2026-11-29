@@ -30,6 +30,11 @@ public class BioskopWithScanner {
                         kolom = fatus.nextInt();
                         fatus.nextLine();
 
+                        if (baris < 1 || baris > 4 || kolom < 1 || kolom > 4) {
+                            System.out.println("Nomor baris atau kolom tidak tersedia.");
+                            continue;
+                        }
+
                         penonton[baris - 1][kolom - 1] = nama;
                         System.out.println("Data berhasil disimpan!");
 
