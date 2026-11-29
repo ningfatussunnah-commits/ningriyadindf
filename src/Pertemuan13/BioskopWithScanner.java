@@ -35,6 +35,11 @@ public class BioskopWithScanner {
                             continue;
                         }
 
+                        if (penonton[baris - 1][kolom - 1] != null) {
+                            System.out.println("Kursi sudah terisi! Pilih kursi lain.");
+                            continue;
+                        }
+
                         penonton[baris - 1][kolom - 1] = nama;
                         System.out.println("Data berhasil disimpan!");
 
