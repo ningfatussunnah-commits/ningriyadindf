@@ -12,7 +12,13 @@ public class Kafe20 {
         System.out.println("==========================");
         System.out.println("Silahkan pilih menu yang Anda inginkan.");
     }
+
+    public static int jumlahMenu() {
+        return 6;
+    }
     public static void main(String[] args) {
         Menu ();
+        int jumlah = jumlahMenu();
+        System.out.println("Jumlah Menu: " + jumlah);
     }
 }
