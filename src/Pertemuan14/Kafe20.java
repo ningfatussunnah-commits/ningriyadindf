@@ -34,7 +34,7 @@ public class Kafe20 {
         System.out.print("Jam Kunjung: ");
         int jamKunjung = fatus.nextInt();
 
-        Menu ("Budi" , false);
+        Menu (nama, isMember, jamKunjung);
 
     }
 }
