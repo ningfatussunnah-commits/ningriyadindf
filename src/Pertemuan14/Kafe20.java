@@ -1,5 +1,7 @@
 package Pertemuan14;
 
+import java.util.Scanner;
+
 public class Kafe20 {
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat Datang, " + namaPelanggan + "!");
@@ -23,6 +25,15 @@ public class Kafe20 {
         System.out.println("Silahkan pilih menu yang Anda inginkan.");
     }
     public static void main(String[] args) {
+        Scanner fatus = new Scanner(System.in);
+
+        System.out.print("Nama Pelanggan: ");
+        String nama = fatus.nextLine();
+        System.out.print("Status Member (y/n): ");
+        boolean isMember = fatus.nextLine().equalsIgnoreCase("y");
+        System.out.print("Jam Kunjung: ");
+        int jamKunjung = fatus.nextInt();
+
         Menu ("Budi" , false);
 
     }
