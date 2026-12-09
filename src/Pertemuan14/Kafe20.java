@@ -44,12 +44,21 @@ public class Kafe20 {
 
         Menu (nama, isMember, jamKunjung);
 
-        System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
-        int pilihanMenu = fatus.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItems = fatus.nextInt();
+        int totalBayar = 0;
+        boolean lanjut = true;
 
-        int totalBayar = hitungTotalHarga20(pilihanMenu, banyakItems);
+        while (lanjut) {
+            System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
+            int pilihanMenu = fatus.nextInt();
+
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItems = fatus.nextInt();
+            totalBayar += hitungTotalHarga20(pilihanMenu, banyakItems);
+            
+            System.out.print("Pesan menu lain? (y/n): ");
+            lanjut = fatus.next().equalsIgnoreCase("y");
+        }
+
 
         System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
 
