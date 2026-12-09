@@ -51,9 +51,14 @@ public class Kafe20 {
             System.out.print("\nMasukkan nomor menu yang ingin anda pesan: ");
             int pilihanMenu = fatus.nextInt();
 
-            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-            int banyakItems = fatus.nextInt();
-            totalBayar += hitungTotalHarga20(pilihanMenu, banyakItems);
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia!");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItems = fatus.nextInt();
+                totalBayar += hitungTotalHarga20(pilihanMenu, banyakItems);
+            }
+            
             
             System.out.print("Pesan menu lain? (y/n): ");
             lanjut = fatus.next().equalsIgnoreCase("y");
