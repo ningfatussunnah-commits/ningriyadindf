@@ -23,7 +23,7 @@ public class RekapLaundry20 {
             }
             System.out.print("Rp" + harga[i] + "\t        ");
             for (int j = 0; j < hari.length; j++) {
-                System.out.print(data[i][j] + "\t");
+                System.out.print(data[i][j] + "\t\t");
             }
             System.out.println();
         }
@@ -68,15 +68,39 @@ public class RekapLaundry20 {
             totalPendapatan = totalPendapatan + pendapatan;
         }
         System.out.println("Total pendapatan 6 hari : Rp" + totalPendapatan);
+        System.out.println("Total pendapatan " + data[0].length + " hari : Rp" + totalPendapatan);
+    }
+    public static void inputLayanan(String[] layanan, int[] harga) {
+        Scanner sc = new Scanner(System.in);
+        for (int i = 0; i < layanan.length; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + " : ");
+            layanan[i] = sc.nextLine();
+            System.out.print("Harga per kg " + layanan[i] + " : ");
+            harga[i] = sc.nextInt();
+            sc.nextLine();
+        }
     }
 
     public static void main(String[] args) {
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-        int[][] data = new int[4][6];
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Jumlah layanan : ");
+        int jumlahLayanan = sc.nextInt();
+        System.out.print("Jumlah hari    : ");
+        int jumlahHari = sc.nextInt();
+        sc.nextLine();
 
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int[jumlahLayanan];
+        String[] hari = new String[jumlahHari];
+        int[][] data = new int[jumlahLayanan][jumlahHari];
+
+        for (int j = 0; j < jumlahHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+        inputLayanan(layanan, harga);
         inputData(layanan, hari, data);
+
         System.out.println("\n=== Rekap Berat Cucian (kg) ===");
         tampilTabel(layanan, harga, hari, data);
 
